@@ -1,0 +1,7 @@
+{
+  "name": "sonix",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

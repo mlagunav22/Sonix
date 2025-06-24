@@ -1,0 +1,25 @@
+<app-sidebar></app-sidebar>
+
+<div class="main-content">
+  <ion-header>
+    <ion-toolbar>
+      <ion-title>Buscar Música</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content class="ion-padding">
+    <ion-searchbar [(ngModel)]="busqueda" placeholder="Escribe el nombre de una canción" (ionChange)="buscar()"></ion-searchbar>
+
+    <ion-list>
+      <ion-item *ngFor="let item of resultados">
+        <ion-thumbnail slot="start">
+          <img [src]="item.snippet.thumbnails.medium.url" />
+        </ion-thumbnail>
+        <ion-label>
+          <h2>{{ item.snippet.title }}</h2>
+          <p>{{ item.snippet.channelTitle }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </ion-content>
+</div>

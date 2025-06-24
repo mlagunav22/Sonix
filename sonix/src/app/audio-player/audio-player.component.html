@@ -1,0 +1,13 @@
+<div *ngIf="videoId" class="player-container">
+      <div class="player-info">
+        <span class="title">{{ title }}</span>
+      </div>
+      <iframe
+        width="0"
+        height="0"
+        [src]="sanitizedUrl"
+        frameborder="0"
+        allow="autoplay"
+        allowfullscreen>
+      </iframe>
+</div>

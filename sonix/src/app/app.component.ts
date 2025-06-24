@@ -6,7 +6,7 @@ import { SidebarComponent } from './sidebar/sidebar.component';
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
-  imports: [IonApp, IonicModule, SidebarComponent],
+  imports: [IonicModule],
 })
 export class AppComponent {
   constructor() {}

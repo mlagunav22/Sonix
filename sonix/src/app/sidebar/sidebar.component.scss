@@ -1,0 +1,34 @@
+:host {
+    display: flex;
+    flex-direction: column;
+    width: 250px;          /* ancho fijo del sidebar */
+    height: 100vh;         /* ocupa toda la altura de la ventana */
+    background-color: #121212;
+    color: white;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);  /* línea separadora derecha */
+    position: fixed;       /* fijo en pantalla */
+    top: 0;
+    left: 0;               /* pegado a la izquierda */
+    z-index: 1000;
+    padding-top: 56px;     /* si tienes un header fijo arriba, ajusta el padding */
+    box-sizing: border-box;
+  }
+  
+  ion-header ion-toolbar {
+    --background: #e50914;
+    color: white;
+  }
+  
+  ion-list ion-item {
+    --background: transparent;
+    color: white;
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+  
+  ion-list ion-item:hover,
+  ion-list ion-item:focus {
+    background-color: rgba(229, 9, 20, 0.2);
+    color: #e50914;
+  }
+  

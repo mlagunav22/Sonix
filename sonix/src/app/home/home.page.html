@@ -3,7 +3,7 @@
 <div class="main-content">
   <ion-header>
     <ion-toolbar>
-      <ion-title>Buscar Música</ion-title>
+      <ion-title>Buscar música</ion-title>
     </ion-toolbar>
   </ion-header>
 
@@ -22,6 +22,12 @@
 </ion-item>
 
     </ion-list>
+
+    <div class="vacio" *ngIf="resultados.length === 0">
+      <img src="assets/logo-sonix.svg" alt="" class="vacio-logo" />
+      <h2>¿Qué te apetece escuchar?</h2>
+      <p>Escribe el nombre de una canción o un artista y pulsa para reproducirla.</p>
+    </div>
   </ion-content>
 
   <app-audio-player

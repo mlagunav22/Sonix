@@ -1,19 +1,26 @@
-  <ion-header>
-    <ion-toolbar color="primary">
-      <ion-title>Biblioteca</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-header class="marca-header">
+  <ion-toolbar>
+    <div class="marca">
+      <img src="assets/logo-sonix.svg" alt="" class="marca-logo" />
+      <span class="marca-nombre">Sonix</span>
+    </div>
+  </ion-toolbar>
+</ion-header>
 
-  <ion-content>
-    <ion-list>
-      <ion-item button routerLink="/playlists">
-        <ion-label>Playlists</ion-label>
-      </ion-item>
-      <ion-item button routerLink="/library">
-        <ion-label>Mi Música</ion-label>
-      </ion-item>
-      <ion-item button routerLink="/favorites">
-        <ion-label>Favoritos</ion-label>
-      </ion-item>
-    </ion-list>
-  </ion-content>
+<ion-content>
+  <p class="seccion">Biblioteca</p>
+  <ion-list lines="none">
+    <ion-item button routerLink="/playlists" detail="false">
+      <svg slot="start" class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <ion-label>Playlists</ion-label>
+    </ion-item>
+    <ion-item button routerLink="/library" detail="false">
+      <svg slot="start" class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+      <ion-label>Mi Música</ion-label>
+    </ion-item>
+    <ion-item button routerLink="/favorites" detail="false">
+      <svg slot="start" class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.600-7 10-7 10Z"/></svg>
+      <ion-label>Favoritos</ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>

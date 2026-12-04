@@ -1,4 +1,7 @@
 .main-content {
-    margin-left: 250px; /* mismo ancho que el sidebar */
+  margin-left: var(--sonix-sidebar-width);
 }
-  
+
+@media (max-width: 768px) {
+  .main-content { margin-left: 0; }
+}

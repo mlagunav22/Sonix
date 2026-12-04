@@ -32,6 +32,36 @@
  * https://ionicframework.com/docs/theming/dark-mode
  */
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+@import '@ionic/angular/css/palettes/dark.always.css';
+
+
+/* ───────── Identidad Sonix: noche + cian/violeta ───────── */
+:root {
+  --sonix-bg: #0b0a16;
+  --sonix-surface: #14132a;
+  --sonix-surface-2: #1d1b3a;
+  --sonix-border: rgba(255, 255, 255, 0.08);
+  --sonix-text: #f4f3ff;
+  --sonix-text-2: #a9a6c9;
+  --sonix-gradient: linear-gradient(135deg, #22d3ee 0%, #7c4dff 100%);
+  --sonix-sidebar-width: 250px;
+  --sonix-radius: 16px;
+  --sonix-font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ion-font-family: var(--sonix-font);
+  --ion-background-color: var(--sonix-bg);
+  --ion-text-color: var(--sonix-text);
+  --ion-toolbar-background: var(--sonix-bg);
+  --ion-toolbar-color: var(--sonix-text);
+  --ion-item-background: transparent;
+  --ion-border-color: var(--sonix-border);
+}
+
+html, body { background: var(--sonix-bg); }
+
+:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

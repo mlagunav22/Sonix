@@ -1,0 +1,87 @@
+ion-list {
+  background: transparent;
+  max-width: 720px;
+  padding: 0;
+}
+
+ion-item {
+  --background: var(--sonix-surface);
+  --border-radius: var(--sonix-radius);
+  --padding-start: 12px;
+  --inner-padding-end: 8px;
+  --min-height: 76px;
+  margin-bottom: 10px;
+  border: 1px solid var(--sonix-border);
+  border-radius: var(--sonix-radius);
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+ion-item:hover {
+  --background: var(--sonix-surface-2);
+  border-color: rgba(34, 211, 238, 0.45);
+  transform: translateY(-2px);
+}
+
+ion-item.sonando {
+  border-color: #22d3ee;
+  --background: var(--sonix-surface-2);
+}
+
+ion-thumbnail {
+  --size: 56px;
+  --border-radius: 12px;
+  margin-inline-end: 14px;
+}
+
+ion-label h2 {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--sonix-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+ion-label p {
+  font-size: 0.85rem;
+  color: var(--sonix-text-2);
+}
+
+.accion {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin: 0 0 0 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sonix-text-2);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.accion:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--sonix-text);
+}
+
+.accion svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.accion.activa {
+  color: #ff5d8f;
+}
+
+.accion.activa svg {
+  fill: currentColor;
+}

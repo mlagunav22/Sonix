@@ -1,0 +1,36 @@
+<ion-header>
+  <ion-toolbar><ion-title>Playlists</ion-title></ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form class="nueva" (ngSubmit)="crear()">
+    <input type="text" name="nombre" [(ngModel)]="nombre" placeholder="Nombre de la nueva playlist" maxlength="40" aria-label="Nombre de la nueva playlist" />
+    <button type="submit" [disabled]="!nombre.trim()">Crear</button>
+  </form>
+
+  <div class="lista">
+    <section class="playlist" *ngFor="let pl of service.playlists" [class.abierta]="abierta === pl.id">
+      <header (click)="alternar(pl)" (keydown.enter)="alternar(pl)" tabindex="0" role="button" [attr.aria-expanded]="abierta === pl.id">
+        <div class="datos">
+          <h2>{{ pl.nombre }}</h2>
+          <p>{{ pl.canciones.length }} {{ pl.canciones.length === 1 ? 'canción' : 'canciones' }}</p>
+        </div>
+        <button type="button" class="borrar" (click)="eliminar($event, pl)" [attr.aria-label]="'Eliminar ' + pl.nombre">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg>
+        </button>
+      </header>
+
+      <div class="contenido" *ngIf="abierta === pl.id">
+        <app-song-list [songs]="pl.canciones" [removable]="true" (remove)="quitar(pl, $event)"></app-song-list>
+        <p class="sin-canciones" *ngIf="pl.canciones.length === 0">
+          Vacía por ahora. Usa el botón + de cualquier canción para añadirla aquí.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <div class="vacio" *ngIf="service.playlists.length === 0">
+    <h2>Crea tu primera playlist</h2>
+    <p>Ponle un nombre arriba y añade canciones con el botón + desde el buscador.</p>
+  </div>
+</ion-content>

@@ -65,3 +65,90 @@ html, body { background: var(--sonix-bg); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
+
+
+// Barras de desplazamiento acordes al tema oscuro
+:root { scrollbar-color: #3a3a5c transparent; }
+
+/* ───────── Estilos comunes de las páginas ───────── */
+.main-content {
+  ion-header ion-toolbar {
+    --background: transparent;
+    --border-width: 0;
+    --padding-start: 24px;
+    --padding-end: 24px;
+  }
+
+  ion-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    padding-inline: 0;
+    text-align: left;
+  }
+
+  ion-content {
+    --background: transparent;
+    --padding-bottom: 120px;
+    --padding-start: 24px;
+    --padding-end: 24px;
+  }
+
+  ion-searchbar {
+    --background: var(--sonix-surface-2);
+    --border-radius: 999px;
+    --box-shadow: none;
+    --color: var(--sonix-text);
+    --placeholder-color: var(--sonix-text-2);
+    --placeholder-opacity: 1;
+    --icon-color: var(--sonix-text-2);
+    padding: 0 0 12px;
+    max-width: 720px;
+  }
+
+  .vacio {
+    max-width: 420px;
+    margin: 12vh auto 0;
+    text-align: center;
+    color: var(--sonix-text-2);
+  }
+
+  .vacio-logo {
+    width: 72px;
+    height: 72px;
+    border-radius: 20px;
+    box-shadow: 0 14px 36px rgba(124, 77, 255, 0.35);
+  }
+
+  .vacio h2 {
+    margin: 20px 0 8px;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: var(--sonix-text);
+  }
+
+  .vacio p { margin: 0; line-height: 1.5; font-size: 0.95rem; }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    ion-header ion-toolbar { --padding-start: 16px; --padding-end: 16px; }
+    ion-title { font-size: 1.35rem; }
+    ion-content { --padding-start: 16px; --padding-end: 16px; --padding-bottom: 170px; }
+  }
+}
+
+/* Avisos (toast) y diálogos con el tono de Sonix */
+ion-toast {
+  --background: var(--sonix-surface-2);
+  --color: var(--sonix-text);
+  --border-radius: 14px;
+  --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --button-color: #22d3ee;
+}
+
+ion-alert, ion-action-sheet {
+  --background: var(--sonix-surface-2);
+  --color: var(--sonix-text);
+  --button-color: #22d3ee;
+}

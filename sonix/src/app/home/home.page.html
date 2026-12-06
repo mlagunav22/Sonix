@@ -11,6 +11,19 @@
     placeholder="Escribe el nombre de una canción"
     (ionInput)="buscar()"></ion-searchbar>
 
+  <section class="clave" *ngIf="sinClave || editandoClave">
+    <h2>Clave de la API de YouTube</h2>
+    <p>
+      Sonix busca música con la API de YouTube Data v3. Crea una clave en Google Cloud Console
+      (activa «YouTube Data API v3») y pégala aquí. Se guarda solo en este dispositivo.
+    </p>
+    <form (ngSubmit)="guardarClave()">
+      <input type="password" name="clave" [(ngModel)]="clave" placeholder="Pega tu clave" autocomplete="off" aria-label="Clave de la API de YouTube" />
+      <button type="submit" [disabled]="!clave.trim()">Guardar</button>
+    </form>
+    <button type="button" class="enlace" *ngIf="editandoClave" (click)="editandoClave = false">Cancelar</button>
+  </section>
+
   <div class="estado" *ngIf="cargando">
     <ion-spinner name="dots"></ion-spinner>
   </div>
@@ -20,16 +33,18 @@
   <div class="vacio" *ngIf="error">
     <h2>Vaya, algo ha fallado</h2>
     <p>{{ error }}</p>
+    <button type="button" class="enlace" (click)="editandoClave = true">Cambiar clave de YouTube</button>
   </div>
 
-  <div class="vacio" *ngIf="!error && !cargando && buscado && resultados.length === 0">
+  <div class="vacio" *ngIf="!error && !cargando && !sinClave && buscado && resultados.length === 0">
     <h2>Sin resultados</h2>
     <p>No hemos encontrado música para «{{ buscado }}». Prueba con otro título o artista.</p>
   </div>
 
-  <div class="vacio" *ngIf="!error && !cargando && !buscado">
+  <div class="vacio" *ngIf="!error && !cargando && !buscado && !sinClave && !editandoClave">
     <img src="assets/logo-sonix.svg" alt="" class="vacio-logo" />
     <h2>¿Qué te apetece escuchar?</h2>
     <p>Escribe el nombre de una canción o un artista y pulsa para reproducirla.</p>
+    <button type="button" class="enlace" (click)="editandoClave = true">Cambiar clave de YouTube</button>
   </div>
 </ion-content>

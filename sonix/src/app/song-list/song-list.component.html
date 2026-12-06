@@ -1,0 +1,28 @@
+<ion-list *ngIf="songs.length" lines="none">
+  <ion-item
+    *ngFor="let song of songs; trackBy: trackById"
+    [class.sonando]="player.current?.videoId === song.videoId"
+    (click)="player.play(song)">
+    <ion-thumbnail slot="start">
+      <img [src]="song.thumbnail" alt="" />
+    </ion-thumbnail>
+    <ion-label>
+      <h2>{{ song.title }}</h2>
+      <p>{{ song.channel }}</p>
+    </ion-label>
+
+    <button slot="end" type="button" class="accion" [class.activa]="favs.isFav(song.videoId)"
+            [attr.aria-label]="favs.isFav(song.videoId) ? 'Quitar de favoritos' : 'Añadir a favoritos'"
+            (click)="toggleFav($event, song)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.600-7 10-7 10Z"/></svg>
+    </button>
+    <button slot="end" type="button" class="accion" aria-label="Añadir a una playlist"
+            (click)="anadirAPlaylist($event, song)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <button *ngIf="removable" slot="end" type="button" class="accion" aria-label="Quitar de la playlist"
+            (click)="quitar($event, song)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </ion-item>
+</ion-list>

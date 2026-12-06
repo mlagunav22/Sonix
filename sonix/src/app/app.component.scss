@@ -1,7 +1,15 @@
 .main-content {
   margin-left: var(--sonix-sidebar-width);
+  box-sizing: border-box;
+  background:
+    radial-gradient(800px 420px at 10% -10%, rgba(124, 77, 255, 0.16), transparent 60%),
+    radial-gradient(700px 400px at 100% 0%, rgba(34, 211, 238, 0.09), transparent 60%),
+    var(--sonix-bg);
 }
 
 @media (max-width: 768px) {
-  .main-content { margin-left: 0; }
+  .main-content {
+    margin-left: 0;
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
 }

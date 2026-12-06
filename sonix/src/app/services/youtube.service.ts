@@ -1,6 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, switchMap, map } from 'rxjs';
+import { Observable, of, switchMap, map } from 'rxjs';
+import { Song } from '../models/song';
 
 interface YouTubeSearchResponse {
   items: Array<{
@@ -38,7 +39,7 @@ export class YoutubeService {
 
   constructor(private http: HttpClient) { }
 
-  buscarMusica(query: string): Observable<YouTubeVideosResponse['items']> {
+  buscarMusica(query: string): Observable<Song[]> {
     const searchParams = new HttpParams()
       .set('part', 'snippet')
       .set('q', query + ' official music video')  // Añadimos "official music video" para filtrar mejor
@@ -53,10 +54,7 @@ export class YoutubeService {
 
         if (!videoIds) {
           // Si no hay resultados, devolvemos array vacío
-          return new Observable<YouTubeVideosResponse['items']>(observer => {
-            observer.next([]);
-            observer.complete();
-          });
+          return of<Song[]>([]);
         }
 
         // 2) Obtenemos detalles de esos videos para filtrar por categoría música (categoryId === '10')
@@ -66,8 +64,15 @@ export class YoutubeService {
           .set('key', this.API_KEY);
 
         return this.http.get<YouTubeVideosResponse>(this.VIDEOS_URL, { params: videosParams }).pipe(
-          map(videosResponse => 
-            videosResponse.items.filter(video => video.snippet.categoryId === '10')
+          map(videosResponse =>
+            videosResponse.items
+              .filter(video => video.snippet.categoryId === '10')
+              .map(video => ({
+                videoId: video.id,
+                title: video.snippet.title,
+                channel: video.snippet.channelTitle,
+                thumbnail: video.snippet.thumbnails.medium.url,
+              }))
           )
         );
       })

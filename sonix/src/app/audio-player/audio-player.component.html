@@ -1,13 +1,25 @@
-<div *ngIf="videoId" class="player-container">
-      <div class="player-info">
-        <span class="title">{{ title }}</span>
-      </div>
-      <iframe
-        width="0"
-        height="0"
-        [src]="sanitizedUrl"
-        frameborder="0"
-        allow="autoplay"
-        allowfullscreen>
-      </iframe>
+<div *ngIf="player.current as song" class="player-container">
+  <div class="player-info" [class.en-pausa]="pausado">
+    <span class="title">{{ song.title }}</span>
+  </div>
+
+  <div class="controles">
+    <button type="button" class="ctrl" (click)="alternarPausa()"
+            [attr.aria-label]="pausado ? 'Reanudar' : 'Pausar'">
+      <svg *ngIf="!pausado" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+      <svg *ngIf="pausado" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12-7.500z"/></svg>
+    </button>
+    <button type="button" class="ctrl" (click)="cerrar()" aria-label="Cerrar reproductor">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <iframe #frame
+    width="0"
+    height="0"
+    [src]="url"
+    title="Reproductor de audio"
+    frameborder="0"
+    allow="autoplay">
+  </iframe>
 </div>

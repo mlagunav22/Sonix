@@ -1,40 +1,35 @@
-<app-sidebar></app-sidebar>
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Buscar música</ion-title>
+  </ion-toolbar>
+</ion-header>
 
-<div class="main-content">
-  <ion-header>
-    <ion-toolbar>
-      <ion-title>Buscar música</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <ion-searchbar
+    [(ngModel)]="busqueda"
+    [debounce]="500"
+    placeholder="Escribe el nombre de una canción"
+    (ionInput)="buscar()"></ion-searchbar>
 
-  <ion-content class="ion-padding">
-    <ion-searchbar [(ngModel)]="busqueda" placeholder="Escribe el nombre de una canción" (ionChange)="buscar()"></ion-searchbar>
+  <div class="estado" *ngIf="cargando">
+    <ion-spinner name="dots"></ion-spinner>
+  </div>
 
-    <ion-list>
-<ion-item *ngFor="let item of resultados" (click)="seleccionarCancion(item)">
-  <ion-thumbnail slot="start">
-    <img [src]="item.snippet.thumbnails.medium.url" />
-  </ion-thumbnail>
-  <ion-label>
-    <h2>{{ item.snippet.title }}</h2>
-    <p>{{ item.snippet.channelTitle }}</p>
-  </ion-label>
-</ion-item>
+  <app-song-list [songs]="resultados"></app-song-list>
 
-    </ion-list>
+  <div class="vacio" *ngIf="error">
+    <h2>Vaya, algo ha fallado</h2>
+    <p>{{ error }}</p>
+  </div>
 
-    <div class="vacio" *ngIf="resultados.length === 0">
-      <img src="assets/logo-sonix.svg" alt="" class="vacio-logo" />
-      <h2>¿Qué te apetece escuchar?</h2>
-      <p>Escribe el nombre de una canción o un artista y pulsa para reproducirla.</p>
-    </div>
-  </ion-content>
+  <div class="vacio" *ngIf="!error && !cargando && buscado && resultados.length === 0">
+    <h2>Sin resultados</h2>
+    <p>No hemos encontrado música para «{{ buscado }}». Prueba con otro título o artista.</p>
+  </div>
 
-  <app-audio-player
-  *ngIf="selectedSong"
-  [title]="selectedSong.title"
-  [videoId]="selectedSong.videoId">
-</app-audio-player>
-
-
-</div>
+  <div class="vacio" *ngIf="!error && !cargando && !buscado">
+    <img src="assets/logo-sonix.svg" alt="" class="vacio-logo" />
+    <h2>¿Qué te apetece escuchar?</h2>
+    <p>Escribe el nombre de una canción o un artista y pulsa para reproducirla.</p>
+  </div>
+</ion-content>

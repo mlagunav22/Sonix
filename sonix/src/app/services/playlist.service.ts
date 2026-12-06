@@ -1,51 +1,65 @@
 import { Injectable } from '@angular/core';
 import { Storage } from '@ionic/storage-angular';
+import { Song } from '../models/song';
 
 export interface Playlist {
   id: string;
   nombre: string;
-  canciones: any[];
+  canciones: Song[];
 }
+
+const PLAYLISTS_KEY = 'playlists';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PlaylistService {
-  private _storage: Storage | null = null;
-  private PLAYLISTS_KEY = 'playlists';
-
   playlists: Playlist[] = [];
 
+  private ready: Promise<void>;
+
   constructor(private storage: Storage) {
-    this.init();
+    this.ready = this.load();
   }
 
-  async init() {
-    // Inicializar storage
-    const storage = await this.storage.create();
-    this._storage = storage;
-    await this.loadPlaylists();
+  private async load() {
+    await this.storage.create();
+    this.playlists = (await this.storage.get(PLAYLISTS_KEY)) || [];
   }
 
-  async loadPlaylists() {
-    const stored = await this._storage?.get(this.PLAYLISTS_KEY);
-    this.playlists = stored || [];
+  private async save() {
+    await this.storage.set(PLAYLISTS_KEY, this.playlists);
   }
 
-  async addPlaylist(playlist: Playlist) {
-    this.playlists.push(playlist);
-    await this._storage?.set(this.PLAYLISTS_KEY, this.playlists);
+  async crear(nombre: string): Promise<Playlist> {
+    await this.ready;
+    const playlist: Playlist = { id: Date.now().toString(36), nombre: nombre.trim(), canciones: [] };
+    this.playlists = [...this.playlists, playlist];
+    await this.save();
+    return playlist;
   }
 
-  async removePlaylist(id: string) {
+  async eliminar(id: string) {
+    await this.ready;
     this.playlists = this.playlists.filter(pl => pl.id !== id);
-    await this._storage?.set(this.PLAYLISTS_KEY, this.playlists);
+    await this.save();
   }
 
-  async getPlaylists(): Promise<Playlist[]> {
-    if (!this.playlists.length) {
-      await this.loadPlaylists();
-    }
-    return this.playlists;
+  /** Devuelve false si la canción ya estaba en la playlist. */
+  async anadirCancion(id: string, song: Song): Promise<boolean> {
+    await this.ready;
+    const playlist = this.playlists.find(pl => pl.id === id);
+    if (!playlist || playlist.canciones.some(s => s.videoId === song.videoId)) return false;
+    playlist.canciones = [...playlist.canciones, song];
+    await this.save();
+    return true;
+  }
+
+  async quitarCancion(id: string, videoId: string) {
+    await this.ready;
+    const playlist = this.playlists.find(pl => pl.id === id);
+    if (!playlist) return;
+    playlist.canciones = playlist.canciones.filter(s => s.videoId !== videoId);
+    await this.save();
   }
 }

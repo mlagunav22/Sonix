@@ -70,3 +70,42 @@
     padding: 12px 16px;
   }
 }
+
+.player-info.en-pausa::before {
+  animation-play-state: paused;
+}
+
+.controles {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ctrl {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--sonix-text);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.ctrl:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.ctrl svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

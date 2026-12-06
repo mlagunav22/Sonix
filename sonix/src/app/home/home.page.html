@@ -1,40 +1,50 @@
-<app-sidebar></app-sidebar>
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Buscar música</ion-title>
+  </ion-toolbar>
+</ion-header>
 
-<div class="main-content">
-  <ion-header>
-    <ion-toolbar>
-      <ion-title>Buscar música</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <ion-searchbar
+    [(ngModel)]="busqueda"
+    [debounce]="500"
+    placeholder="Escribe el nombre de una canción"
+    (ionInput)="buscar()"></ion-searchbar>
 
-  <ion-content class="ion-padding">
-    <ion-searchbar [(ngModel)]="busqueda" placeholder="Escribe el nombre de una canción" (ionChange)="buscar()"></ion-searchbar>
+  <section class="clave" *ngIf="sinClave || editandoClave">
+    <h2>Clave de la API de YouTube</h2>
+    <p>
+      Sonix busca música con la API de YouTube Data v3. Crea una clave en Google Cloud Console
+      (activa «YouTube Data API v3») y pégala aquí. Se guarda solo en este dispositivo.
+    </p>
+    <form (ngSubmit)="guardarClave()">
+      <input type="password" name="clave" [(ngModel)]="clave" placeholder="Pega tu clave" autocomplete="off" aria-label="Clave de la API de YouTube" />
+      <button type="submit" [disabled]="!clave.trim()">Guardar</button>
+    </form>
+    <button type="button" class="enlace" *ngIf="editandoClave" (click)="editandoClave = false">Cancelar</button>
+  </section>
 
-    <ion-list>
-<ion-item *ngFor="let item of resultados" (click)="seleccionarCancion(item)">
-  <ion-thumbnail slot="start">
-    <img [src]="item.snippet.thumbnails.medium.url" />
-  </ion-thumbnail>
-  <ion-label>
-    <h2>{{ item.snippet.title }}</h2>
-    <p>{{ item.snippet.channelTitle }}</p>
-  </ion-label>
-</ion-item>
+  <div class="estado" *ngIf="cargando">
+    <ion-spinner name="dots"></ion-spinner>
+  </div>
 
-    </ion-list>
+  <app-song-list [songs]="resultados"></app-song-list>
 
-    <div class="vacio" *ngIf="resultados.length === 0">
-      <img src="assets/logo-sonix.svg" alt="" class="vacio-logo" />
-      <h2>¿Qué te apetece escuchar?</h2>
-      <p>Escribe el nombre de una canción o un artista y pulsa para reproducirla.</p>
-    </div>
-  </ion-content>
+  <div class="vacio" *ngIf="error">
+    <h2>Vaya, algo ha fallado</h2>
+    <p>{{ error }}</p>
+    <button type="button" class="enlace" (click)="editandoClave = true">Cambiar clave de YouTube</button>
+  </div>
 
-  <app-audio-player
-  *ngIf="selectedSong"
-  [title]="selectedSong.title"
-  [videoId]="selectedSong.videoId">
-</app-audio-player>
+  <div class="vacio" *ngIf="!error && !cargando && !sinClave && buscado && resultados.length === 0">
+    <h2>Sin resultados</h2>
+    <p>No hemos encontrado música para «{{ buscado }}». Prueba con otro título o artista.</p>
+  </div>
 
-
-</div>
+  <div class="vacio" *ngIf="!error && !cargando && !buscado && !sinClave && !editandoClave">
+    <img src="assets/logo-sonix.svg" alt="" class="vacio-logo" />
+    <h2>¿Qué te apetece escuchar?</h2>
+    <p>Escribe el nombre de una canción o un artista y pulsa para reproducirla.</p>
+    <button type="button" class="enlace" (click)="editandoClave = true">Cambiar clave de YouTube</button>
+  </div>
+</ion-content>
